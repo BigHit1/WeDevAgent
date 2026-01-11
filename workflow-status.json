@@ -1,0 +1,103 @@
+{
+  "currentStage": "stage1",
+  "currentAgent": "产品经理",
+  "stages": {
+    "stage1": {
+      "name": "需求分析与评审",
+      "primaryAgent": "产品经理",
+      "requiredOutputs": [
+        "agent-outputs/产品经理/PRD/*.md",
+        "agent-outputs/产品经理/需求分析/*.md"
+      ],
+      "completionCriteria": [
+        "PRD文档已创建并包含功能目标、用户价值、业务指标",
+        "功能边界和验收标准已定义",
+        "需求评审已完成"
+      ],
+      "nextStage": "stage2",
+      "nextAgent": "技术负责人"
+    },
+    "stage2": {
+      "name": "技术方案设计",
+      "primaryAgent": "技术负责人",
+      "requiredOutputs": [
+        "agent-outputs/技术负责人/技术方案/*.md",
+        "agent-outputs/架构师/架构设计/*.md"
+      ],
+      "completionCriteria": [
+        "技术设计文档(TDD)已创建",
+        "数据库表结构已设计",
+        "接口定义已完成",
+        "技术方案评审已通过"
+      ],
+      "nextStage": "stage3",
+      "nextAgent": "开发工程师"
+    },
+    "stage3": {
+      "name": "开发实现",
+      "primaryAgent": "开发工程师",
+      "requiredOutputs": [
+        "src/**/*.ts",
+        "src/**/*.js",
+        "agent-outputs/开发工程师/技术文档/*.md"
+      ],
+      "completionCriteria": [
+        "功能代码已实现",
+        "单元测试已编写",
+        "Code Review已通过",
+        "技术文档已更新"
+      ],
+      "nextStage": "stage4",
+      "nextAgent": "测试工程师"
+    },
+    "stage3.5": {
+      "name": "Bug修复",
+      "primaryAgent": "开发工程师",
+      "requiredOutputs": [
+        "src/**/*.ts",
+        "src/**/*.js",
+        "agent-outputs/开发工程师/Bug修复记录/*.md"
+      ],
+      "completionCriteria": [
+        "Bug已修复",
+        "修复代码已提交",
+        "单元测试已更新并通过",
+        "Bug修复记录已更新"
+      ],
+      "nextStage": "stage4",
+      "nextAgent": "测试工程师",
+      "isBugFixStage": true
+    },
+    "stage4": {
+      "name": "测试验证",
+      "primaryAgent": "测试工程师",
+      "requiredOutputs": [
+        "agent-outputs/测试工程师/测试用例/*.md",
+        "agent-outputs/测试工程师/测试报告/*.md",
+        "agent-outputs/测试工程师/Bug跟踪/*.md"
+      ],
+      "completionCriteria": [
+        "测试用例已执行",
+        "测试报告已生成",
+        "所有Bug已修复并验证通过",
+        "回归测试已通过",
+        "功能验收已通过"
+      ],
+      "nextStage": "complete",
+      "nextAgent": null,
+      "canReturnToBugFix": true,
+      "bugFixStage": "stage3.5"
+    }
+  },
+  "history": [],
+  "lastUpdated": null,
+  "bugTracking": {
+    "currentBugCount": 0,
+    "fixedBugCount": 0,
+    "pendingBugs": [],
+    "bugFixIterations": 0,
+    "maxIterations": 5
+  }
+}
+
+

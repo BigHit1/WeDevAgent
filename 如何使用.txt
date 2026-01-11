@@ -1,0 +1,98 @@
+
+#进行下一个Agent工作
+
+使用 `switch-agent.ps1` 脚本可以自动切换Agent并获取对应的Prompt。
+
+##使用方法
+
+在PowerShell中运行：
+```powershell
+.\switch-agent.ps1 -fromStage <第一个stage> -toStage <第二个stage>
+```
+
+###Stage参数说明
+
+- `0`: 开始阶段
+- `1`: 产品经理
+- `2`: 技术负责人
+- `3`: 开发工程师
+- `4`: 测试工程师
+
+###使用示例
+
+####从开始阶段到产品经理
+```powershell
+.\switch-agent.ps1 -fromStage 0 -toStage 1
+```
+脚本会：
+1. 复制 `agents\产品经理.cursorrules` 到 `.cursorrules`
+2. 输出Prompt：新建一个cursor Agent，然后描述你的任务，描述完之后，加上这个Prompt：“任务如上，请你开始分析“。
+
+####产品经理分析完->技术负责人
+```powershell
+.\switch-agent.ps1 -fromStage 1 -toStage 2
+```
+脚本会：
+1. 复制 `agents\技术负责人.cursorrules` 到 `.cursorrules`
+2. 输出Prompt：产品经理已经分析完任务的需求，请你分析相关技术方案，允许你分多次完成，每次按优先级分析一部分，直到全部完成。
+
+####技术负责人分析完->开发工程师
+```powershell
+.\switch-agent.ps1 -fromStage 2 -toStage 3
+```
+脚本会：
+1. 复制 `agents\开发工程师.cursorrules` 到 `.cursorrules`
+2. 输出Prompt：技术负责人已经分析完任务的技术方案，请你按照方案开发，允许你分多次完成，每次按优先级完成一部分功能，直到全部完成。
+
+####开发工程师开发完->测试工程师
+```powershell
+.\switch-agent.ps1 -fromStage 3 -toStage 4
+```
+脚本会：
+1. 复制 `agents\测试工程师.cursorrules` 到 `.cursorrules`
+2. 输出Prompt：开发工程师已经开发完成（或者修复bug完成），请你进行测试（或者回归测试），允许你分多次完成，每次按照优先级完成一部分，直到全部完成。
+
+####测试工程师测试完->开发工程师修复bug
+```powershell
+.\switch-agent.ps1 -fromStage 4 -toStage 3
+```
+脚本会：
+1. 复制 `agents\开发工程师.cursorrules` 到 `.cursorrules`
+2. 输出Prompt：测试工程师已经测试完成，请你按照优先级修复bug，实在修复不完可以不修复，允许你分多次完成，每次按照优先级完成一部分，直到全部完成。
+
+####开发工程师修复bug->测试工程师回归测试
+```powershell
+.\switch-agent.ps1 -fromStage 3 -toStage 4
+```
+脚本会：
+1. 复制 `agents\测试工程师.cursorrules` 到 `.cursorrules`
+2. 输出Prompt：开发工程师已经开发完成（或者修复bug完成），请你进行测试（或者回归测试），允许你分多次完成，每次按照优先级完成一部分，直到全部完成。
+
+##完整工作流程示例
+
+```powershell
+# 1. 开始 -> 产品经理
+.\switch-agent.ps1 -fromStage 0 -toStage 1
+# 复制输出的Prompt到Cursor，开始产品分析
+
+# 2. 产品经理 -> 技术负责人
+.\switch-agent.ps1 -fromStage 1 -toStage 2
+# 复制输出的Prompt到Cursor，开始技术方案设计
+
+# 3. 技术负责人 -> 开发工程师
+.\switch-agent.ps1 -fromStage 2 -toStage 3
+# 复制输出的Prompt到Cursor，开始开发
+
+# 4. 开发工程师 -> 测试工程师
+.\switch-agent.ps1 -fromStage 3 -toStage 4
+# 复制输出的Prompt到Cursor，开始测试
+
+# 5. 如果发现Bug，测试工程师 -> 开发工程师
+.\switch-agent.ps1 -fromStage 4 -toStage 3
+# 复制输出的Prompt到Cursor，开始修复Bug
+
+# 6. Bug修复后，开发工程师 -> 测试工程师（回归测试）
+.\switch-agent.ps1 -fromStage 3 -toStage 4
+# 复制输出的Prompt到Cursor，开始回归测试
+```
+
