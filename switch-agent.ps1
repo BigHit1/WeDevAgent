@@ -1,4 +1,4 @@
-param(
+﻿param(
     [Parameter(Mandatory=$true)]
     [int]$fromStage,
     
@@ -58,14 +58,15 @@ try {
 # 2. 输出对应的 prompt
 $promptKey = "$fromStage,$toStage"
 if ($promptMap.ContainsKey($promptKey)) {
+    $separator = "".PadRight(60, "=")
     Write-Host ""
-    Write-Host "=" * 60 -ForegroundColor Cyan
+    Write-Host $separator -ForegroundColor Cyan
     Write-Host "请复制以下 Prompt 到 Cursor:" -ForegroundColor Yellow
-    Write-Host "=" * 60 -ForegroundColor Cyan
+    Write-Host $separator -ForegroundColor Cyan
     Write-Host ""
     Write-Host $promptMap[$promptKey] -ForegroundColor White
     Write-Host ""
-    Write-Host "=" * 60 -ForegroundColor Cyan
+    Write-Host $separator -ForegroundColor Cyan
 } else {
     Write-Host ""
     Write-Host "⚠️  警告: 未找到对应的 Prompt (fromStage=$fromStage, toStage=$toStage)" -ForegroundColor Yellow
